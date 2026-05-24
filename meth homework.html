@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Methods and Loops Project</title>
+</head>
+<body>
+
+    <h1>JavaScript Methods and Loops</h1>
+
+    <!-- Elements to display the results -->
+    <h3>Current Date:</h3>
+    <p id="current-date"></p>
+
+    <h3>Random Set of Numbers (Loop):</h3>
+    <p id="random-set"></p>
+
+    <h3>Rounded Random Number:</h3>
+    <p id="rounded-number"></p>
+
+    <script>
+        // 1. Display Current Date
+        const today = new Date();
+        document.getElementById("current-date").innerHTML = today.toDateString();
+
+        // 2. Display a Random Set of Numbers using a Loop
+        let randomSetText = "";
+        for (let i = 0; i < 5; i++) {
+            // Generates random numbers between 1 and 100
+            let num = Math.floor(Math.random() * 100) + 1; 
+            randomSetText += num + " ";
+        }
+        document.getElementById("random-set").innerHTML = randomSetText;
+
+        // 3. Display a Rounded Random Number
+        let rawRandom = Math.random() * 10; // Random decimal between 0 and 10
+        let roundedNum = Math.round(rawRandom); // Rounds to the nearest integer
+        document.getElementById("rounded-number").innerHTML = 
+            "Original: " + rawRandom.toFixed(2) + " -> Rounded: " + roundedNum;
+    </script>
+
+</body>
+</html>
